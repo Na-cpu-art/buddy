@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="index.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+            margin: 16px;
+        }
+        #input, #submit, table, div, p {
+            border-radius: 0;
+        }
+        #clues {
+            visibility: hidden;
+        }
+        #clues.active {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <head>slove this to get more clue</head>
+    <div>Game name: guessing number</div><br><br>
+    <div class="text" id="rule"> <b>How to play</b><br>
+                <b>ปล ใต้องเดาให้ถูกภายใน12ครั้ง<br>ไม่งั้นจะรีเซ้ตคําตอบ</b>
+                -กรอกตัวเลข6หลักเเล้วกดsubmit
+                -(X,Y)โชว์ว่าเลขที่เราเดาไปตรงกับเลขจริง
+                X=จํานวนตัวเลขที่ถูก,Y=จํานวนหลักที่ถูก
+                ตัวอย่าง เลขจริง=452386 เลขที่เราส่งไป=123456
+                (5,1) ถูก5ตัวคือ 2,3,4,5,6 ถูกตําเเหน่ง1ตัวคือ 6<br>
+                <b>หลักการนับเลขซํ้า</b><br>
+                ตัวอย่าง เลขจริง=129812 เลขที่เราส่งไป=134567
+                (1,1) ถูก1ตัวเเละ1ตําเเหน่งคือ 1
+                ตัวอย่าง เลขจริง=129812 เลขที่เราส่งไป=111111
+                (2,2) ถูก2ตัว2ตําเเหน่งคือ 1</div>
+                <b>ถ้าไม่เห็น  History(X,Y)ลองพลิกหน้าจอหรือเลื่อนดูมันน่าจะหลุดขอบ</b><br><br>
+    <input type="text" id="input" maxlength="6" placeholder="Enter 6-digit number">กรอกเลขตรงนี้<br>
+    <br><button id="submit">submit</button><br><br>
+
+     <div class="historycontainer">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>History</th>
+                            <th>(X,Y)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+</body>
+<footer>
+    <div id="clues"> <p>เเละนี่คือคําใบ้</p><p>I am younger than Aun and Aun is older than me.</p>
+    <p>หมี่เหลืองหมูนํ้าใสไม่ใส่ผักไม่ใส่พริกไม่ใส่กระเที่ยมเจียว</p></div>
+</footer>
+</html>
